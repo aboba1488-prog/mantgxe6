@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль {{ profile_user.username }}{% endblock %}
+
+{% block content %}
+<h1>Профиль: {{ profile_user.username }}</h1>
+
+<p>Дата регистрации: {{ profile_user.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+<p>Постов: {{ posts_count }}</p>
+
+{% if current_user.is_authenticated and current_user.is_admin and not profile_user.is_admin %}
+    <div class="admin-actions">
+        <form action="{{ url_for('ban_user', user_id=profile_user.id) }}" method="post">
+            {{ csrf_token() }}
+            <input type="submit" value="Забанить пользователя">
+        </form>
+    </div>
+{% endif %}
+
+<h2>Последние посты</h2>
+
+{% for post in posts %}
+    <div class="post">
+        <div class="post-meta">
+            <span class="post-date">{{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+            <span class="post-thread">
+                в треде <a href="{{ url_for('thread_view', thread_id=post.thread.id) }}">{{ post.thread.title }}</a>
+            </span>
+        </div>
+        <div class="post-content">
+            {{ post.content }}
+        </div>
+    </div>
+{% else %}
+    <p>Нет постов.</p>
+{% endfor %}
+{% endblock %}
+

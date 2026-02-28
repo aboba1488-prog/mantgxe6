@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Новый тред /{{ board.name }}/{% endblock %}
+
+{% block content %}
+<h1>Создать тред в /{{ board.name }}/</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+
+    <label for="title">Заголовок</label>
+    {{ form.title() }}
+
+    <label for="content">Сообщение</label>
+    {{ form.content() }}
+
+    <label for="image">Изображение (опционально)</label>
+    {{ form.image() }}
+
+    {{ form.submit() }}
+</form>
+{% endblock %}
+

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Доски{% endblock %}
+
+{% block content %}
+<h1>Доски</h1>
+
+<table class="board-list">
+    <tr>
+        <th>Имя</th>
+        <th>Описание</th>
+    </tr>
+    {% for board in boards %}
+        <tr>
+            <td><a href="{{ url_for('board_view', board_id=board.id) }}">/{{ board.name }}/</a></td>
+            <td>{{ board.description }}</td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}
+

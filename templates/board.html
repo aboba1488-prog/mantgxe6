@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}/{{ board.name }}/ - {{ board.description }}{% endblock %}
+
+{% block content %}
+<h1>/{{ board.name }}/ - {{ board.description }}</h1>
+
+{% if current_user.is_authenticated %}
+    <p><a href="{{ url_for('create_thread', board_id=board.id) }}">[Создать новый тред]</a></p>
+{% else %}
+    <p>Чтобы создать тред, необходимо <a href="{{ url_for('login') }}">войти</a>.</p>
+{% endif %}
+
+<table class="thread-list">
+    <tr>
+        <th>Тема</th>
+        <th>Превью</th>
+        <th>Ответов</th>
+        <th>Создан</th>
+        <th>Обновлён</th>
+        <th>Автор</th>
+    </tr>
+    {% for thread in threads_pagination.items %}
+        {% set first_post = thread_first_posts.get(thread.id) %}
+        <tr>
+            <td>
+                <a href="{{ url_for('thread_view', thread_id=thread.id) }}">{{ thread.title }}</a>
+            </td>
+            <td>
+                {% if first_post %}
+                    {{ first_post.content[:100] }}{% if first_post.content|length > 100 %}...{% endif %}
+                    {% if first_post.image_url %}
+                        <br>
+                        <a href="{{ url_for('static', filename=first_post.image_url) }}" target="_blank">
+                            <img src="{{ url_for('static', filename=first_post.image_url) }}" alt="thumb">
+                        </a>
+                    {% endif %}
+                {% endif %}
+            </td>
+            <td>{{ thread.replies_count }}</td>
+            <td>{{ thread.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ thread.updated_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td>{{ thread.author.username }}</td>
+        </tr>
+    {% endfor %}
+</table>
+
+<div class="pagination">
+    {% if threads_pagination.has_prev %}
+        <a href="{{ url_for('board_view', board_id=board.id, page=threads_pagination.prev_num) }}">« Предыдущая</a>
+    {% endif %}
+
+    Стр. {{ threads_pagination.page }} из {{ threads_pagination.pages }}
+
+    {% if threads_pagination.has_next %}
+        <a href="{{ url_for('board_view', board_id=board.id, page=threads_pagination.next_num) }}">Следующая »</a>
+    {% endif %}
+</div>
+{% endblock %}
+

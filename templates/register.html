@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<h1>Регистрация</h1>
+
+<form method="post">
+    {{ form.hidden_tag() }}
+
+    <label for="username">Имя пользователя</label>
+    {{ form.username() }}
+
+    <label for="password">Пароль</label>
+    {{ form.password() }}
+
+    <label for="confirm_password">Подтверждение пароля</label>
+    {{ form.confirm_password() }}
+
+    {{ form.submit() }}
+</form>
+{% endblock %}
+

@@ -1,0 +1,226 @@
+body {
+    background-color: #00AFCA; /* голубой как на флаге Казахстана */
+    color: #111827;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: #111827; /* почти чёрный */
+    color: #F9FAFB;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+a:hover {
+    background-color: #000000;
+    color: #FFFFFF;
+}
+
+.container {
+    max-width: 1080px;
+    margin: 24px auto 40px auto;
+    padding: 0 16px;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    background-color: #FACC15; /* жёлтый фон шапки */
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(15, 23, 42, 0.6);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    font-size: 18px;
+}
+
+.main-nav a {
+    margin-left: 14px;
+    font-size: 14px;
+}
+
+footer {
+    margin-top: 32px;
+    font-size: 12px;
+    text-align: center;
+    color: #6B7280;
+}
+
+.flash {
+    border: 1px solid #888;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    background-color: #F5F5F5;
+}
+
+.flash.success {
+    border-color: #5cb85c;
+}
+
+.flash.danger {
+    border-color: #d9534f;
+}
+
+table.board-list,
+table.thread-list {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: #FACC15; /* жёлтый фон таблицы */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.5), 0 0 0 1px rgba(15, 23, 42, 0.25);
+    position: relative;
+    z-index: 5;
+}
+
+table.board-list th,
+table.board-list td,
+table.thread-list th,
+table.thread-list td {
+    border-bottom: none; /* без белых промежутков между строками */
+    padding: 8px 10px;
+    vertical-align: top;
+}
+
+table.board-list th,
+table.thread-list th {
+    background-color: #FACC15; /* жёлтый фон заголовка таблицы */
+    font-weight: 600;
+    font-size: 13px;
+    text-align: left;
+}
+
+.post {
+    border-radius: 10px;
+    background-color: #F3F4FF;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.post-meta {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.post-meta .post-number {
+    font-weight: bold;
+}
+
+.post-content {
+    white-space: pre-wrap;
+}
+
+.post img {
+    max-width: 200px;
+    max-height: 200px;
+    display: block;
+    margin-top: 5px;
+}
+
+form {
+    margin-top: 10px;
+}
+
+form label {
+    display: block;
+    margin-top: 5px;
+}
+
+form input[type="text"],
+form input[type="password"],
+form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    border-radius: 6px;
+    border: 1px solid #D1D5DB;
+    padding: 6px 8px;
+    font-size: 14px;
+    background-color: #FFFAF0; /* слоновая кость */
+}
+
+form textarea {
+    height: 140px;
+}
+
+form input[type="submit"],
+button {
+    margin-top: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: none;
+    background-color: #2563EB;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+form input[type="submit"]:hover,
+button:hover {
+    background-color: #1D4ED8;
+}
+
+.admin-actions {
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.admin-actions form {
+    display: inline;
+}
+
+.corner-image {
+    position: fixed;
+    right: -200px; /* ещё на 80px правее */
+    bottom: 0; /* нижний край касается границы окна */
+    max-width: 640px;
+    max-height: 640px;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.corner-image-left {
+    position: fixed;
+    left: -80px;
+    bottom: 0;
+    max-width: 640px;
+    max-height: 640px;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.corner-image-right-over {
+    position: fixed;
+    right: 0; /* ещё на 10px левее, теперь по краю окна */
+    bottom: 0;
+    max-width: 640px;
+    max-height: 640px;
+    pointer-events: none;
+    z-index: 60; /* чтобы было поверх правого */
+}
+
+.corner-image-top-right {
+    position: fixed;
+    left: 0; /* левый верхний угол */
+    top: 0;
+    max-width: 640px;  /* в 2 раза больше */
+    max-height: 640px;
+    pointer-events: none;
+    z-index: 40;
+}
+

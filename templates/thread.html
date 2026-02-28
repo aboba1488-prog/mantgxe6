@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}{{ thread.title }}{% endblock %}
+
+{% block content %}
+<h1>/{{ thread.board.name }}/ - {{ thread.title }}</h1>
+
+<p><a href="{{ url_for('board_view', board_id=thread.board.id) }}">Назад к доске</a></p>
+
+{% for post in posts %}
+    <div class="post">
+        <div class="post-meta">
+            <span class="post-number">№{{ loop.index }}</span>
+            <span class="post-author">{{ post.author.username }}</span>
+            <span class="post-date">{{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+
+            {% if current_user.is_authenticated and (current_user.is_admin or current_user.id == post.author.id) %}
+                <span class="admin-actions">
+                    <form action="{{ url_for('delete_post', post_id=post.id) }}" method="post">
+                        {{ csrf_token() }}
+                        <input type="submit" value="Удалить пост">
+                    </form>
+                </span>
+            {% endif %}
+        </div>
+        <div class="post-content">
+            {{ post.content }}
+            {% if post.image_url %}
+                <a href="{{ url_for('static', filename=post.image_url) }}" target="_blank">
+                    <img src="{{ url_for('static', filename=post.image_url) }}" alt="image">
+                </a>
+            {% endif %}
+        </div>
+    </div>
+{% endfor %}
+
+{% if current_user.is_authenticated %}
+    <h2>Ответить</h2>
+    <form action="{{ url_for('reply_thread', thread_id=thread.id) }}" method="post" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+        <label for="content">Текст</label>
+        {{ form.content(cols=80, rows=6) }}
+
+        <label for="image">Изображение</label>
+        {{ form.image() }}
+
+        {{ form.submit() }}
+    </form>
+{% else %}
+    <p>Чтобы ответить, необходимо <a href="{{ url_for('login') }}">войти</a>.</p>
+{% endif %}
+
+{% if current_user.is_authenticated and current_user.is_admin %}
+    <div class="admin-actions">
+        <form action="{{ url_for('delete_thread', thread_id=thread.id) }}" method="post">
+            {{ csrf_token() }}
+            <input type="submit" value="Удалить тред">
+        </form>
+    </div>
+{% endif %}
+
+{% endblock %}
+

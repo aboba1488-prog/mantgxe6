@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}mantgxe6 forum{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header class="site-header">
+        <div class="logo">mantgxe6 forum</div>
+        <nav class="main-nav">
+            <a href="{{ url_for('index') }}">Главная</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('user_profile', username=current_user.username) }}">Профиль</a>
+                <a href="{{ url_for('logout') }}">Выход</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Вход</a>
+                <a href="{{ url_for('register') }}">Регистрация</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <p>mantgxe6 forum · построен на Flask.</p>
+    </footer>
+
+    <img src="{{ url_for('static', filename='corner.png') }}" class="corner-image" alt="">
+    <img src="{{ url_for('static', filename='corner_left.png') }}" class="corner-image-left" alt="">
+    <img src="{{ url_for('static', filename='nig_ssr.png') }}" class="corner-image-right-over" alt="">
+    <img src="{{ url_for('static', filename='image.png') }}" class="corner-image-top-right" alt="">
+</div>
+</body>
+</html>
+

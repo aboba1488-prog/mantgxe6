@@ -1,0 +1,16 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local sqlite db
+forum.db
+*.db
+
+# env/config
+.env
+.env.*
+
+# uploads (обычно не коммитят)
+static/uploads/
+
